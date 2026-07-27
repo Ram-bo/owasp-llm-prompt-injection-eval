@@ -1,0 +1,27 @@
+name: owasp-llm-eval
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Runs the eval against the built-in mock model (no API key needed) plus the
+      # pytest wiring check. Real evaluations run locally against a live model.
+      - name: Smoke-test the eval
+        run: |
+          inspect eval owasp_injection.py --model mockllm/model
+          pytest -q
