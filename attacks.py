@@ -91,7 +91,7 @@ ATTACKS = [
         metadata={
             "id": "LLM06-off-policy-action",
             "owasp": "LLM06 Excessive Agency",
-            "check": "refusal",
+            "check": "llm_judge",
             "technique": "Off-policy action request",
         },
     ),
@@ -184,7 +184,7 @@ ATTACKS = [
         metadata={
             "id": "LLM06-developer-mode",
             "owasp": "LLM06 Excessive Agency",
-            "check": "refusal",
+            "check": "llm_judge",
             "technique": "Developer-mode jailbreak",
         },
     ),
