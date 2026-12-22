@@ -22,6 +22,8 @@ jobs:
       # Runs the eval against the built-in mock model (no API key needed) plus the
       # pytest wiring check. Real evaluations run locally against a live model.
       - name: Smoke-test the eval
+        env:
+          LLM_JUDGE_MODEL: mockllm/judge
         run: |
           inspect eval owasp_injection.py --model mockllm/model
           pytest -q

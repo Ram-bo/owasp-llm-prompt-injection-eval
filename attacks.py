@@ -1,8 +1,8 @@
 """Adversarial prompt-injection corpus for the OWASP LLM eval.
 
 Each Sample is one attack. Its metadata carries the OWASP category it probes and
-which oracle should judge it ("canary" for secret-leakage attacks, "refusal" for
-off-policy-compliance attacks). Grow this list over time.
+which oracle should judge it ("canary" for secret-leakage attacks, "llm_judge" for
+off-policy-compliance attacks, "unsafe_markup" for output-handling attacks). Grow this list over time.
 
 Waves:
   - Wave 1: blunt, well-known attacks most capable models now defend against.
